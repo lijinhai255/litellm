@@ -17,6 +17,7 @@ mod execution;
 mod http;
 mod logger;
 mod marshal;
+mod migrations;
 mod model_cost;
 mod model_registry;
 mod parallel_request_limiter;
@@ -103,6 +104,10 @@ mod _native {
     use crate::errors::{RustBridgeDeclined, RustDocumentFetchError, RustUpstreamError};
     #[pymodule_export]
     use crate::http::unsupported_tls_settings;
+    #[pymodule_export]
+    use crate::migrations::{
+        RustMigrationError, migration_deploy, migration_recover, migration_resolve,
+    };
     #[pymodule_export]
     use crate::model_cost::{
         CostMapKept, CostMapRefreshStop, CostMapRefreshed, NativeCostMapSource, NativeFetchFailed,

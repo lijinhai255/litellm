@@ -47,6 +47,41 @@ class ForkedAfterNativeRuntimeStarted(RuntimeError): ...
 class ProcessReservedForForking(RuntimeError): ...
 class NativeRedisStoreError(Exception): ...
 
+class RustMigrationError(RuntimeError):
+    args: tuple[str, str, str | None, str | None, str | None, str | None]
+
+class _MigrationSession(Protocol):
+    def query(self, sql: str, params: list[str | None], /) -> list[tuple[str | None, ...]]: ...
+    def batch(self, sql: str, /) -> None: ...
+    def prepare(self, sql: str, /) -> None: ...
+    def close(self) -> None: ...
+
+class _MigrationConnector(Protocol):
+    def coordinator(self) -> _MigrationSession: ...
+    def writer(self, application_name: str, search_path: str, /) -> _MigrationSession: ...
+
+def migration_deploy(
+    connector: _MigrationConnector, schema: str, migrations_dir: str, timeout: float, lock_timeout: float
+) -> int: ...
+def migration_resolve(
+    connector: _MigrationConnector,
+    schema: str,
+    migrations_dir: str,
+    name: str,
+    applied: bool,
+    attempt: str | None,
+    lock_timeout: float,
+) -> None: ...
+def migration_recover(
+    connector: _MigrationConnector,
+    schema: str,
+    migrations_dir: str,
+    name: str,
+    started_at: str | None,
+    legacy: bool,
+    lock_timeout: float,
+) -> bool: ...
+
 class NativeDatabaseFailure(Exception):
     kind: str
     unavailable: bool
@@ -62,9 +97,7 @@ def drain_post_call_redis_batches() -> Future[None]: ...
 class NativeCostMapSource:
     def __new__(cls, url: str, *, use_http_settings: bool) -> NativeCostMapSource: ...
     @staticmethod
-    def remote(
-        url: str, *, local_only: bool, offline: bool, use_http_settings: bool
-    ) -> NativeCostMapSource | None: ...
+    def remote(url: str, *, local_only: bool, offline: bool, use_http_settings: bool) -> NativeCostMapSource | None: ...
     @property
     def shown_url(self) -> str: ...
     def fetch_blocking(self, policy: NativeFetchPolicy) -> NativeFetched | NativeFetchFailed: ...
@@ -277,9 +310,7 @@ class NativeRateCard:
 @final
 class NativeModelCostMap:
     @staticmethod
-    def bundled(
-        min_model_count: int | None = None, max_shrink_ratio: float | None = None
-    ) -> NativeModelCostMap: ...
+    def bundled(min_model_count: int | None = None, max_shrink_ratio: float | None = None) -> NativeModelCostMap: ...
     @property
     def min_model_count(self) -> int: ...
     @property
@@ -2854,6 +2885,7 @@ __all__ = [
     "RustKeyOwnersRepository",
     "RustKeyRepository",
     "RustMappedClaims",
+    "RustMigrationError",
     "RustModelAccessGroupRepository",
     "RustObjectPermissionRepository",
     "RustOrganizationRepository",
@@ -2907,6 +2939,9 @@ __all__ = [
     "jwt_unverified_claims",
     "messages",
     "messages_optional_params",
+    "migration_deploy",
+    "migration_recover",
+    "migration_resolve",
     "native_redis_breaker_states",
     "ocr",
     "ocr_health_check_document",
