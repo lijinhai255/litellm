@@ -1,0 +1,66 @@
+litellm/ui/litellm-dashboard/docs/project-integrations-design.md
+  s_8bd75b69c6c91c::t_c90f7e990b65bc 1-9
+  s_2def0d3ef324f0::t_6d1b7dcbf1810f 10-19
+litellm/ui/litellm-dashboard/src/app/(dashboard)/integrations/_components/IntegrationsPage.test.tsx
+  s_2def0d3ef324f0::t_b409865be50ff1 1,3-7,39-41,49-51,60-79,83-86,95-101,110-121
+  s_8bd75b69c6c91c::t_19ac867061bd38 8-38,53-57,80-82,88-92,103-107
+  s_8bd75b69c6c91c::t_1046c2feef3ef2 42-48
+  s_2def0d3ef324f0::t_58df5e9f0288bb 2,52,58-59,87,93-94,102,108-109
+litellm/ui/litellm-dashboard/src/app/(dashboard)/integrations/_components/IntegrationDialog.integration.test.tsx
+  s_8bd75b69c6c91c::t_1046c2feef3ef2 8-13,15-18,27-37
+  s_2def0d3ef324f0::t_8c70abefc828a6 1-7,14,19-26,38-49
+litellm/ui/litellm-dashboard/src/app/(dashboard)/integrations/_components/locales.test.ts
+  s_2def0d3ef324f0::t_b409865be50ff1 1-19
+litellm/ui/litellm-dashboard/src/app/(dashboard)/integrations/_components/integration.test.ts
+  s_8bd75b69c6c91c::t_19ac867061bd38 2-26,44-72
+  s_8bd75b69c6c91c::t_51ecec5b0ec91a 29,33-37,39-42,73,79,83,89
+  s_2def0d3ef324f0::t_ad52d249ad8e79 1,27-28,30-32,38,43,74-78,80-82,84-88,90
+litellm/ui/litellm-dashboard/src/app/(dashboard)/integrations/_components/IntegrationDialog.tsx
+  s_8bd75b69c6c91c::t_19ac867061bd38 34-37,52-57,66-72,76-81,85-90,92-96,100-104,106-111
+  s_8bd75b69c6c91c::t_c90f7e990b65bc 1-2,4-16,18-19,21-22,24,26-27,29-33,38-43,51,58-62,64-65,73-75,82-84,91,97-99,105,112-117
+  s_8bd75b69c6c91c::t_1046c2feef3ef2 3,17,20,23,25,28,44-50,63
+litellm/ui/litellm-dashboard/src/app/(dashboard)/integrations/_components/integration.ts
+  s_8bd75b69c6c91c::t_c90f7e990b65bc 1-17,20,23,27-29,31-33,39-41,43-62,66-72
+  s_8bd75b69c6c91c::t_19ac867061bd38 63-65
+  s_8bd75b69c6c91c::t_1046c2feef3ef2 18-19,21-22,24-25,34-38,42
+  s_8bd75b69c6c91c::t_b682d66e12a147 26
+  s_8bd75b69c6c91c::t_5eb79d5c8d75df 30
+litellm/ui/litellm-dashboard/src/app/(dashboard)/integrations/page.tsx
+  s_8bd75b69c6c91c::t_c90f7e990b65bc 1-5
+litellm/ui/litellm-dashboard/src/app/(dashboard)/integrations/_components/IntegrationsPage.tsx
+  s_8bd75b69c6c91c::t_1046c2feef3ef2 3-11,32-65,112,121-123,190,223-228
+  s_8bd75b69c6c91c::t_19ac867061bd38 22-29,67,70-111,113-117,127-188,192-222,229-274
+  s_8bd75b69c6c91c::t_bc7f5fda896aef 1-2,12-21,30-31,66,68-69,118-120,124-126,189,191,275
+litellm/ui/litellm-dashboard/src/components/leftnav.tsx
+  s_8bd75b69c6c91c::t_cc62e12a994ef3 220-226
+litellm/ui/litellm-dashboard/src/i18n/languages.ts
+  s_8bd75b69c6c91c::t_bd05b2de554bcd 10
+litellm/ui/litellm-dashboard/src/i18n/locales/en.json
+  s_8bd75b69c6c91c::t_a1c0261eb3edc4 8219-8220,21028-21079
+litellm/ui/litellm-dashboard/src/i18n/locales/zh-CN.json
+  s_8bd75b69c6c91c::t_502a57461a6e8f 1-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a0c54492091aee962026b3d7d3e914f2475f52fe",
+  "prompts": {},
+  "sessions": {
+    "s_2def0d3ef324f0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22f62-7ae6-7f71-a01c-5b36fc8d01f4",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "lijinhai255 <47961590+lijinhai255@users.noreply.github.com>"
+    },
+    "s_8bd75b69c6c91c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "01a22f62-7ae6-7f71-a01c-5b36fc8d01f4",
+        "model": "unknown"
+      },
+      "human_author": "lijinhai255 <47961590+lijinhai255@users.noreply.github.com>"
+    }
+  }
+}
