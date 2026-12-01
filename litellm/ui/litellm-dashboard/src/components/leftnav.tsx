@@ -218,6 +218,13 @@ const menuGroups: MenuGroup[] = [
       { key: "home", page: "home", label: "shell.nav.items.home", icon: <House {...ICON} /> },
       { key: "api-keys", page: "api-keys", label: "shell.nav.items.virtualKeys", icon: <KeyRound {...ICON} /> },
       {
+        key: "integrations",
+        page: "integrations",
+        label: "shell.nav.items.integrations",
+        icon: <Folder {...ICON} />,
+        roles: proxyAdminTierRoles,
+      },
+      {
         key: "llm-playground",
         page: "llm-playground",
         route: "playground",

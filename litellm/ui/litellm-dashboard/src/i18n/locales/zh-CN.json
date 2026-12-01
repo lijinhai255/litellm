@@ -1,0 +1,83 @@
+{
+  "shell": {
+    "nav": {
+      "items": {
+        "integrations": "项目接入",
+        "home": "概览",
+        "virtualKeys": "虚拟 Key",
+        "modelsAndEndpoints": "模型与接口",
+        "budgets": "预算",
+        "usage": "用量",
+        "logs": "请求日志"
+      }
+    },
+    "sidebarAccountMenu": {
+      "language": {
+        "label": "界面语言",
+        "fallbackNote": "尚未翻译的内容将使用英文。"
+      }
+    }
+  },
+  "integrations": {
+    "title": "项目接入",
+    "description": "查看每个项目、每套环境对应的模型和独立 Key。",
+    "application": "项目",
+    "environment": "环境",
+    "keyAlias": "Key 名称",
+    "models": "Key 模型白名单",
+    "defaultModel": "客户端默认模型",
+    "budget": "已用 / 预算",
+    "status": "Key 状态",
+    "actions": "操作",
+    "notice": "每行代表一个应用 Key。修改客户端默认模型后，需要同步更新项目配置才会生效。模型权限与预算请在“虚拟 Key”页面管理。",
+    "refresh": "刷新",
+    "createKey": "创建应用 Key",
+    "search": "筛选已加载的项目、Key 名称或模型",
+    "loaded": "已加载 {{loaded}} / {{total}} 个 Key。可继续加载以筛选更多记录。",
+    "loadError": "无法加载应用 Key，请刷新重试。",
+    "loading": "加载中…",
+    "table": "项目与模型接入关系",
+    "unassigned": "未关联项目",
+    "notSet": "未设置",
+    "unnamedKey": "未命名 Key",
+    "inherited": "继承 Key 与团队权限",
+    "noLimit": "Key 未设限",
+    "noReset": "不自动重置",
+    "active": "Key 有效",
+    "blocked": "Key 已禁用",
+    "expired": "Key 已过期",
+    "lastActive": "最近请求 {{date}}",
+    "noActivity": "暂无最近请求时间记录",
+    "edit": "编辑接入",
+    "editFor": "编辑 {{name}} 的接入",
+    "configFor": "查看 {{name}} 的接入配置",
+    "configuration": "接入配置",
+    "manageKey": "管理 Key",
+    "noMatch": "已加载记录中没有匹配项，可继续加载或修改筛选条件。",
+    "empty": "暂无应用 Key。创建后可在这里关联项目。",
+    "loadMore": "加载更多 Key",
+    "permissionNote": "白名单展示 Key 的配置，团队限制与权限组仍然生效。Key 有调用记录不代表所有项目环境都已接通。",
+    "configurationHint": "在服务端用 PROJECT_API_KEY 环境变量保存应用 Key。示例不会包含真实 Key 或其哈希，使用 Chat Completions 接口。",
+    "copy": "复制示例",
+    "denied": "项目接入页面仅供代理管理员及只读管理员访问。",
+    "editTitle": "编辑项目接入",
+    "editDescription": "为已有 Key 关联项目与环境，保留其他 metadata。",
+    "defaultHint": "从 Key 白名单选择明确的模型。继承、通配符或权限组场景，请先在“虚拟 Key”页面配置明确模型。",
+    "invalid": "请填写项目名并选择允许的默认模型，内容不能包含换行。",
+    "saveError": "保存失败，权限或 Key 可能已变化。请刷新后重试。",
+    "cancel": "取消",
+    "saving": "保存中…",
+    "save": "保存接入",
+    "pageTitle": "项目接入 | LiteLLM"
+  },
+  "ui": {
+    "dialog": {
+      "contentClose": "关闭"
+    }
+  },
+  "shared": {
+    "copyButton": {
+      "copied": "已复制"
+    }
+  }
+}
